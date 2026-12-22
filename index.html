@@ -42,7 +42,8 @@
     <h1>Get<br>in the<br><em>hot spot.</em></h1>
     <p class="lede">Seafood boils tossed in your choice of seasoning, crispy fried plates and Cajun sides. Pick it. Season it. Dig in.</p>
     <div class="cta">
-      <a class="btn" href="tel:+12812461881">Call to order</a>
+      <a class="btn" href="#menu">Order online</a>
+      <a class="btn btn-ghost" href="tel:+12812461881">Call to order</a>
       <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=7955+Barker+Cypress+Rd+%23600+Cypress+TX+77433" target="_blank" rel="noopener">Get directions</a>
     </div>
   </div>
@@ -81,8 +82,8 @@
       <div class="step">
         <h3><b>1</b> Seafood</h3>
         <div class="chips" id="seafood" role="radiogroup" aria-label="Seafood">
-          <button class="chip on" role="radio" aria-checked="true" data-name="Headless shrimp, 1 lb" data-price="$13.99">Headless shrimp</button>
-          <button class="chip" role="radio" aria-checked="false" data-name="Head-on shrimp, 1 lb" data-price="$11.99">Head-on shrimp</button>
+          <button class="chip on" role="radio" aria-checked="true" data-name="Headless shrimp, 1 lb" data-price="$12.99" data-item="headless">Headless shrimp</button>
+          <button class="chip" role="radio" aria-checked="false" data-name="Head-on shrimp, 1 lb" data-price="$10.99" data-item="head-on">Head-on shrimp</button>
           <button class="chip" role="radio" aria-checked="false" data-name="Snow crab legs (per cluster)" data-price="Market price">Snow crab legs</button>
           <button class="chip" role="radio" aria-checked="false" data-name="Crawfish, 2 lb minimum" data-price="Market price, in season only">Crawfish</button>
           <button class="chip" role="radio" aria-checked="false" data-name="King crab" data-price="Market price, call for availability">King crab</button>
@@ -102,9 +103,9 @@
       <div class="step">
         <h3><b>3</b> Add-ons</h3>
         <div class="chips" id="addons" aria-label="Add-ons">
-          <button class="chip" aria-pressed="false" data-name="Corn on the cob">Corn <i>$0.99</i></button>
-          <button class="chip" aria-pressed="false" data-name="Potatoes (3 per order)">Potatoes <i>$1.99</i></button>
-          <button class="chip" aria-pressed="false" data-name="Sausage">Sausage <i>from $6.49</i></button>
+          <button class="chip" aria-pressed="false" data-name="Corn on the cob" data-item="corn">Corn <i>$0.75</i></button>
+          <button class="chip" aria-pressed="false" data-name="Potatoes (3 per order)" data-item="potatoes">Potatoes <i>$1.50</i></button>
+          <button class="chip" aria-pressed="false" data-name="Sausage, 1/2 lb" data-item="sausage">Sausage <i>1/2 lb $3.99</i></button>
         </div>
       </div>
       <aside class="ticket" aria-live="polite">
@@ -112,8 +113,9 @@
         <p class="ticket-main" id="tMain"></p>
         <p class="ticket-meta" id="tMeta"></p>
         <p class="ticket-price" id="tPrice"></p>
-        <a class="btn" href="tel:+12812461881">Call (281) 246-1881 to order</a>
-        <p class="fine">Seafood prices change. Call for today's price and availability.</p>
+        <button class="btn" type="button" id="boilAdd">Add to order</button>
+        <a class="btn" id="boilCall" href="tel:+12812461881" hidden>Call (281) 246-1881 to order</a>
+        <p class="fine">Seafood prices change. Market-price seafood is ordered by phone.</p>
       </aside>
     </div>
 
@@ -135,58 +137,44 @@
 
 <section class="section dark" id="menu">
   <div class="wrap">
-    <p class="eyebrow">The menu</p>
+    <p class="eyebrow">Order from the menu</p>
     <h2>Fresh from the pot and the fryer</h2>
+    <p class="sub">Tap Add, pick your options, then finish your delivery order on Favor. Prices are Favor's as of December 22, 2026 and may differ in store. Delivery fees are extra.</p>
     <div class="tabs" role="tablist" aria-label="Menu categories">
       <button role="tab" aria-selected="true" aria-controls="p-boil" id="t-boil">The boil</button>
       <button role="tab" aria-selected="false" aria-controls="p-fried" id="t-fried">Fried</button>
+      <button role="tab" aria-selected="false" aria-controls="p-platters" id="t-platters">Platters</button>
       <button role="tab" aria-selected="false" aria-controls="p-extras" id="t-extras">Extras</button>
+      <button role="tab" aria-selected="false" aria-controls="p-addons" id="t-addons">Add-ons</button>
+      <button role="tab" aria-selected="false" aria-controls="p-market" id="t-market">Market price</button>
     </div>
 
     <div class="panel" id="p-boil" role="tabpanel" aria-labelledby="t-boil">
+      <ul class="menu"></ul>
+    </div>
+    <div class="panel" id="p-fried" role="tabpanel" aria-labelledby="t-fried" hidden>
+      <ul class="menu"></ul>
+    </div>
+    <div class="panel" id="p-platters" role="tabpanel" aria-labelledby="t-platters" hidden>
+      <ul class="menu"></ul>
+    </div>
+    <div class="panel" id="p-extras" role="tabpanel" aria-labelledby="t-extras" hidden>
+      <ul class="menu"></ul>
+    </div>
+    <div class="panel" id="p-addons" role="tabpanel" aria-labelledby="t-addons" hidden>
+      <ul class="menu"></ul>
+    </div>
+    <div class="panel" id="p-market" role="tabpanel" aria-labelledby="t-market" hidden>
       <ul class="menu">
-        <li><div><h4>Head-on shrimp</h4><p>Per pound, any seasoning</p></div><span>$11.99</span></li>
-        <li><div><h4>Headless shrimp</h4><p>Per pound, any seasoning</p></div><span>$13.99</span></li>
-        <li><div><h4>Raw oysters</h4><p>6 for $14.99</p></div><span>$20.99 <small>dozen</small></span></li>
         <li><div><h4>Snow crab legs</h4><p>Sold per cluster</p></div><span class="mp">Market price</span></li>
         <li><div><h4>Crawfish</h4><p>2 lb minimum. Out of season</p></div><span class="mp">Market price</span></li>
         <li><div><h4>King crab</h4><p>Call for availability</p></div><span class="mp">Market price</span></li>
         <li><div><h4>Live lobster</h4><p>Call for availability</p></div><span class="mp">Market price</span></li>
         <li><div><h4>Dungeness crab</h4><p>Call for availability</p></div><span class="mp">Market price</span></li>
-        <li><div><h4>Sausage</h4><p>Boil add-on</p></div><span>$6.49 <small>half lb</small><br>$11.99 <small>lb</small></span></li>
-        <li><div><h4>Corn on the cob</h4><p>Boil add-on</p></div><span>$0.99</span></li>
-        <li><div><h4>Potatoes</h4><p>3 per order</p></div><span>$1.99</span></li>
+        <li><div><h4>Fried lobster plate</h4><p>Call for availability</p></div><span class="mp">Market price</span></li>
+        <li><div><h4>Fried Dungeness crab plate</h4><p>Call for availability</p></div><span class="mp">Market price</span></li>
       </ul>
-      <p class="fine">Seasonings: Cajun, Garlic Sriracha, Garlic Butter, HotSpot Special. Market prices change, call (281) 246-1881.</p>
-    </div>
-
-    <div class="panel" id="p-fried" role="tabpanel" aria-labelledby="t-fried" hidden>
-      <ul class="menu">
-        <li><div><h4>Fried catfish</h4><p>3 pieces</p></div><span>$11.99</span></li>
-        <li><div><h4>Fried shrimp</h4><p>6 for $7.99</p></div><span>$13.99 <small>12</small></span></li>
-        <li><div><h4>Fried oysters</h4><p>6 for $7.99</p></div><span>$13.99 <small>12</small></span></li>
-        <li><div><h4>Fried chicken strips</h4><p>4 pieces</p></div><span>$12.99</span></li>
-        <li><div><h4>Sampler platter 1</h4><p>3 fried shrimp, 3 fried oysters, 1 fried catfish</p></div><span>$13.99</span></li>
-        <li><div><h4>Sampler platter 2</h4><p>6 fried shrimp, 1 fried catfish</p></div><span>$13.99</span></li>
-        <li><div><h4>Fried lobster plate</h4><p>Call for market price</p></div><span class="mp">Market price</span></li>
-        <li><div><h4>Fried Dungeness crab plate</h4><p>Call for market price</p></div><span class="mp">Market price</span></li>
-        <li><div><h4>Cheese curds</h4><p></p></div><span>$5.99</span></li>
-      </ul>
-      <p class="fine">Plates come with regular or Cajun french fries.</p>
-    </div>
-
-    <div class="panel" id="p-extras" role="tabpanel" aria-labelledby="t-extras" hidden>
-      <ul class="menu">
-        <li><div><h4>Crawfish fried rice</h4><p></p></div><span>$11.99</span></li>
-        <li><div><h4>Shrimp fried rice</h4><p></p></div><span>$11.99</span></li>
-        <li><div><h4>House special fried rice</h4><p>Shrimp and crawfish</p></div><span>$13.99</span></li>
-        <li><div><h4>Chicken wings</h4><p>6 for $9.99. Cajun, Garlic Sriracha, Mango Habanero, Garlic Parmesan or Lemon Pepper</p></div><span>$13.99 <small>10</small></span></li>
-        <li><div><h4>French fries</h4><p>Regular or Cajun</p></div><span>$4.99</span></li>
-        <li><div><h4>Sweet potato fries</h4><p>Regular or Cajun</p></div><span>$5.99</span></li>
-        <li><div><h4>Hush puppies</h4><p>5 per order</p></div><span>$4.99</span></li>
-        <li><div><h4>Seafood eggrolls</h4><p>3 per order</p></div><span>$6.99</span></li>
-        <li><div><h4>Boudin balls</h4><p>3 per order</p></div><span>$4.99</span></li>
-      </ul>
+      <p class="fine">Not sold online. Call <a href="tel:+12812461881">(281) 246-1881</a> for today's price.</p>
     </div>
   </div>
 </section>
@@ -223,7 +211,7 @@
 
 <footer>
   <p><strong>HotSpot Cajun Seafood House</strong> · 7955 Barker Cypress Rd #600, Cypress, TX 77433 · <a href="tel:+12812461881">(281) 246-1881</a></p>
-  <p class="fine">Design preview by Lonestar Web Studios. Menu and prices as listed on the restaurant's current site; confirm before launch.</p>
+  <p class="fine">Design preview by Lonestar Web Studios. Online menu and prices as listed on Favor; other details from the restaurant's current site. Confirm before launch.</p>
 </footer>
 
 <div class="mbar" role="navigation" aria-label="Quick actions">
@@ -231,6 +219,40 @@
   <a href="https://www.google.com/maps/dir/?api=1&destination=7955+Barker+Cypress+Rd+%23600+Cypress+TX+77433" target="_blank" rel="noopener">Directions</a>
   <a href="#menu">Menu</a>
 </div>
+<button type="button" class="cartbar btn" id="cartBar" hidden></button>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="pick" aria-labelledby="pickName">
+  <form id="pickForm">
+    <button type="button" class="x" aria-label="Close">×</button>
+    <h3 id="pickName"></h3>
+    <div id="pickBody"></div>
+    <label class="qty">Quantity <input type="number" id="pickQty" min="1" max="20" value="1" inputmode="numeric"></label>
+    <button type="submit" class="btn" id="pickAdd">Add to order</button>
+  </form>
+</dialog>
+
+<dialog id="cart" aria-labelledby="cartH">
+  <div class="sheet">
+    <button type="button" class="x" aria-label="Close">×</button>
+    <h3 id="cartH">Your order</h3>
+    <p id="cartEmpty">Your order is empty.</p>
+    <ul class="cartlist" id="cartList"></ul>
+    <div id="cartFoot">
+      <p class="total"><span>Estimated food total</span><strong id="cartTotal"></strong></p>
+      <ol class="steps">
+        <li>Tap the button below. Your list is copied and Favor opens.</li>
+        <li>Add each item on Favor with the same choices. "Find it on Favor" jumps to its section.</li>
+        <li>Enter your address and check out on Favor.</li>
+      </ol>
+      <a class="btn" id="goFavor" target="favor" href="#">Order delivery on Favor</a>
+      <div class="alt"><button type="button" id="copyOrder">Copy list</button><a href="tel:+12812461881">Or call (281) 246-1881</a></div>
+      <p class="fine" id="copyNote" role="status"></p>
+    </div>
+  </div>
+</dialog>
+
+<script src="order.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

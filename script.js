@@ -22,6 +22,9 @@
     document.getElementById('tMain').textContent=s.dataset.name;
     document.getElementById('tMeta').textContent=z.dataset.name+' seasoning'+(a.length?' + '+a.join(', '):'');
     document.getElementById('tPrice').textContent=s.dataset.price;
+    var add=document.getElementById('boilAdd');
+    add.hidden=!s.dataset.item;add.dataset.item=s.dataset.item||'';
+    document.getElementById('boilCall').hidden=!!s.dataset.item;
   }
   render();
 
