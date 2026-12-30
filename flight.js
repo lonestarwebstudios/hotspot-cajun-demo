@@ -1,10 +1,10 @@
 // Scroll-driven opening: the lobster spins, the camera dives into its shell, and a curtain of sauce drains away to show the site.
-// Frames are rendered in Blender (assets/renders/flight-*) and encoded by assets/encode.sh: light ones in assets/flight/{d,p} for moving,
-// full-size ones in assets/flight/{dh,ph} that replace the current frame when scrolling stops.
+// Frames are rendered in Blender (assets/renders/flight-*) and encoded by assets/encode.sh: light ones in assets/flight/{d,p} load first,
+// then full-size ones from assets/flight/{dh,ph} replace them, so the opening plays sharp once they have arrived.
 (function(){
   var doc=document,root=doc.documentElement,sec=doc.getElementById('flight');
   if(!sec)return;
-  var N=144,CURTAIN=121,KEEP=28;
+  var N=144,CURTAIN=121,KEEP=20;
   var stick=sec.querySelector('.stick'),canvas=sec.querySelector('canvas'),open=sec.querySelector('.open'),land=sec.querySelector('.land');
   var c2=canvas.getContext('2d'),net=navigator.connection;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!c2||!('createImageBitmap' in window)||(net&&net.saveData))return;
@@ -41,24 +41,36 @@
     // Coarse to fine, so a fast first scroll already has a frame near every position.
     var order=[],seen={};
     [N,16,8,4,2,1].forEach(function(s){for(var i=0;i<N;i+=s)if(!seen[i]){seen[i]=1;order.push(i);}});
-    var g=gen,k=0;
+    var g=gen,k=0,u=1,left=N,began=performance.now();
     function next(){
       if(g!==gen||k>=order.length)return;
       var i=order[k++];
       fetch(url(i,i===0)).then(function(r){if(!r.ok)throw 0;return r.blob();})
         .then(function(b){if(g!==gen)return;blobs[i]=b;if(Math.abs(i-target()*(N-1))<10)wake();})
-        .catch(function(){if(g===gen&&++failed>12)plain();}).then(next);
+        .catch(function(){if(g===gen&&++failed>12)plain();}).then(function(){if(--left===0&&performance.now()-began<9000)for(var j=0;j<6;j++)better();next();});
     }
     for(var j=0;j<6;j++)next();
+    // Then swap in the full-size frames, first to last. Skipped when the light set took long to arrive (browser speed estimates are unreliable).
+    function better(){
+      if(g!==gen||u>=N)return;
+      var i=u++;
+      fetch(url(i,1)).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+        if(g!==gen)return;
+        blobs[i]=b;
+        if(maps.has(i)&&i!==shown){maps.get(i).close();maps.delete(i);}
+      }).catch(function(){}).then(better);
+    }
   }
   function plain(){gen++;root.classList.remove('fly','on','day');open.removeAttribute('style');land.removeAttribute('style');removeEventListener('scroll',wake);stop();}
 
   function decode(i){
     if(!blobs[i]||maps.has(i)||busy[i])return;
-    var g=gen;busy[i]=1;
-    createImageBitmap(blobs[i]).then(function(b){
+    var g=gen,src=blobs[i];busy[i]=1;
+    createImageBitmap(src).then(function(b){
       if(g!==gen){b.close();return;}
-      delete busy[i];maps.set(i,b);
+      delete busy[i];
+      if(src!==blobs[i]){b.close();decode(i);return;} // a better copy arrived meanwhile
+      maps.set(i,b);
       if(maps.size>KEEP){
         var far=-1,fd=-1;maps.forEach(function(_,n){var d=Math.abs(n-cur*(N-1));if(d>fd){fd=d;far=n;}});
         maps.get(far).close();maps.delete(far);
@@ -69,7 +81,7 @@
   function target(){return clamp(((auto?y:scrollY)-sec.offsetTop)/Math.max(1,sec.offsetHeight-stick.offsetHeight)/.95,0,1);}
 
   function size(){
-    var r=Math.min(devicePixelRatio||1,2),w=Math.min(2880,Math.round(stick.clientWidth*r)),h=Math.round(w*stick.clientHeight/stick.clientWidth);
+    var r=Math.min(devicePixelRatio||1,3),w=Math.min(2880,Math.round(stick.clientWidth*r)),h=Math.round(w*stick.clientHeight/stick.clientWidth);
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;shown=hdOn=-1;}
   }
   function draw(i){
