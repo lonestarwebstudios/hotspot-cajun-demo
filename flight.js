@@ -1,5 +1,6 @@
 // Scroll-driven opening: the lobster spins, the camera dives into its shell, and a curtain of sauce drains away to show the site.
-// Frames are rendered in Blender (assets/renders/flight-*) and encoded by assets/encode.sh into assets/flight/{d,p}/001.webp and so on.
+// Frames are rendered in Blender (assets/renders/flight-*) and encoded by assets/encode.sh: light ones in assets/flight/{d,p} for moving,
+// full-size ones in assets/flight/{dh,ph} that replace the current frame when scrolling stops.
 (function(){
   var doc=document,root=doc.documentElement,sec=doc.getElementById('flight');
   if(!sec)return;
@@ -12,13 +13,28 @@
   function ss(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
   function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
 
-  var set='',gen=0,blobs=[],maps=new Map(),busy={},cur=0,shown=-1,raf=0,failed=0;
+  var set='',gen=0,blobs=[],maps=new Map(),busy={},cur=0,shown=-1,raf=0,failed=0,hd=new Map(),hdAsk=-1,hdOn=-1,rest=0;
+
+  function url(i,big){return 'assets/flight/'+set+(big?'h':'')+'/'+('00'+(i+1)).slice(-3)+'.webp';}
+  function sharpen(){
+    var i=Math.round(cur*(N-1)),g=gen;
+    if(hdOn===i||hdAsk===i||!set)return;
+    if(hd.has(i)){paint(hd.get(i),i);hdOn=i;return;}
+    hdAsk=i;
+    fetch(url(i,1)).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(createImageBitmap).then(function(b){
+      hdAsk=-1;
+      if(g!==gen){b.close();return;}
+      hd.set(i,b);
+      if(hd.size>5){var k=hd.keys().next().value;hd.get(k).close();hd.delete(k);}
+      if(Math.round(cur*(N-1))===i&&cur===target()){paint(b,i);hdOn=i;wake();}
+    }).catch(function(){hdAsk=-1;});
+  }
 
   function load(){
     var want=innerWidth/innerHeight<.85?'p':'d';
     if(want===set)return;
     set=want;gen++;blobs=[];failed=0;busy={};shown=-1;
-    maps.forEach(function(b){b.close();});maps.clear();
+    maps.forEach(function(b){b.close();});maps.clear();hd.forEach(function(b){b.close();});hd.clear();hdAsk=hdOn=-1;
     // Coarse to fine, so a fast first scroll already has a frame near every position.
     var order=[],seen={};
     [N,16,8,4,2,1].forEach(function(s){for(var i=0;i<N;i+=s)if(!seen[i]){seen[i]=1;order.push(i);}});
@@ -26,7 +42,7 @@
     function next(){
       if(g!==gen||k>=order.length)return;
       var i=order[k++];
-      fetch('assets/flight/'+want+'/'+('00'+(i+1)).slice(-3)+'.webp').then(function(r){if(!r.ok)throw 0;return r.blob();})
+      fetch(url(i,i===0)).then(function(r){if(!r.ok)throw 0;return r.blob();})
         .then(function(b){if(g!==gen)return;blobs[i]=b;if(Math.abs(i-target()*(N-1))<10)wake();})
         .catch(function(){if(g===gen&&++failed>12)plain();}).then(next);
     }
@@ -50,15 +66,19 @@
   function target(){return clamp((scrollY-sec.offsetTop)/Math.max(1,sec.offsetHeight-stick.offsetHeight)/.95,0,1);}
 
   function size(){
-    var r=Math.min(devicePixelRatio||1,2),w=Math.min(1920,Math.round(stick.clientWidth*r)),h=Math.round(w*stick.clientHeight/stick.clientWidth);
-    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;shown=-1;}
+    var r=Math.min(devicePixelRatio||1,2),w=Math.min(2880,Math.round(stick.clientWidth*r)),h=Math.round(w*stick.clientHeight/stick.clientWidth);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;shown=hdOn=-1;}
   }
   function draw(i){
+    if(hdOn===i)return;
     var best=-1,bd=1e9;maps.forEach(function(_,n){var d=Math.abs(n-i);if(d<bd){bd=d;best=n;}});
     if(best<0||best===shown)return;
+    paint(maps.get(best),best);hdOn=-1;
+  }
+  function paint(b,best){
     // The opening fits the whole lobster to the screen width (frame edges match the page color); it grows to fill the screen before the dive.
-    var b=maps.get(best),W=canvas.width,H=canvas.height,z=ss(36,56,best),fit=W/b.width,s=fit+(Math.max(fit,H/b.height)-fit)*z,w=b.width*s,h=b.height*s,y=(H-h)*(set==='p'?1-.5*z:.5*z);
-    c2.clearRect(0,0,W,H);c2.drawImage(b,(W-w)/2,y,w,h);
+    var W=canvas.width,H=canvas.height,z=ss(36,56,best),fit=W/b.width,s=fit+(Math.max(fit,H/b.height)-fit)*z,w=b.width*s,h=b.height*s,y=(H-h)*(set==='p'?1-.5*z:.5*z);
+    c2.imageSmoothingQuality='high';c2.clearRect(0,0,W,H);c2.drawImage(b,(W-w)/2,y,w,h);
     shown=best;root.classList.add('on');
   }
   function tick(){
@@ -72,7 +92,8 @@
     land.style.visibility=shown>=CURTAIN-1?'visible':'hidden';
     root.classList.toggle('day',shown>CURTAIN+3);
     root.classList.toggle('past',scrollY>sec.offsetTop+sec.offsetHeight-stick.offsetHeight+24);
-    if(cur!==t)wake();
+    clearTimeout(rest);
+    if(cur!==t)wake();else rest=setTimeout(sharpen,90);
   }
   function wake(){if(!raf)raf=requestAnimationFrame(tick);}
 
