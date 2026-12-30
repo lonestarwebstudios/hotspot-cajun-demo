@@ -9,10 +9,10 @@
 <meta property="og:title" content="HotSpot Cajun Seafood House | Cypress, TX">
 <meta property="og:description" content="Pick your seafood. Pick your seasoning. Boils, fried plates and Cajun sides in Cypress.">
 <meta property="og:type" content="restaurant">
+<meta property="og:image" content="https://lonestarwebstudios.github.io/hotspot-cajun-demo/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/ranchers.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"HotSpot Cajun Seafood House","servesCuisine":["Cajun","Seafood"],"telephone":"+1-281-246-1881","address":{"@type":"PostalAddress","streetAddress":"7955 Barker Cypress Rd #600","addressLocality":"Cypress","addressRegion":"TX","postalCode":"77433","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"15:00","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"15:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"12:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"20:30"}]}
@@ -23,7 +23,6 @@
 
 <header class="nav" id="top">
   <a class="brand" href="#top" aria-label="HotSpot Cajun Seafood House, home">
-    <svg class="flame" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1c1 5 7 8 7 15a7 7 0 0 1-14 0c0-3 1.500-5 3-6.500C8.500 12 10 13 11 13c-1-4 0-8 1-12z" fill="currentColor"/></svg>
     <span>HotSpot<small>Cajun Seafood House</small></span>
   </a>
   <nav aria-label="Primary">
@@ -35,52 +34,41 @@
 </header>
 
 <main>
-<section class="hero">
-  <canvas id="embers" aria-hidden="true"></canvas>
-  <div class="hero-inner">
-    <p class="kicker"><span class="dot"></span><span id="openNow">Cypress, TX</span></p>
-    <h1>Get<br>in the<br><em>hot spot.</em></h1>
-    <p class="lede">Seafood boils tossed in your choice of seasoning, crispy fried plates and Cajun sides. Pick it. Season it. Dig in.</p>
-    <div class="cta">
-      <a class="btn" href="#menu">Order online</a>
-      <a class="btn btn-ghost" href="tel:+12812461881">Call to order</a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=7955+Barker+Cypress+Rd+%23600+Cypress+TX+77433" target="_blank" rel="noopener">Get directions</a>
+<section class="flight" id="flight" aria-label="Introduction">
+  <div class="stick">
+    <div class="land">
+      <picture><source media="(max-aspect-ratio: 17/20)" srcset="assets/img/reveal-phone.webp"><img class="food" src="assets/img/reveal-desktop.webp" width="2400" height="1350" alt="Illustration of shrimp, corn, potatoes and sausage in red butter"></picture>
+      <h2><span>Pick it.</span> <span>Season it.</span> <span>Dig in.</span></h2>
+      <p class="links"><a href="#build">Build a boil</a><a href="#menu">Order from the menu</a><a href="#visit">Hours and directions</a></p>
+    </div>
+    <picture>
+      <source media="(max-aspect-ratio: 17/20)" srcset="assets/flight/p/001.webp">
+      <img class="poster" src="assets/flight/d/001.webp" width="1920" height="1080" fetchpriority="high" alt="A cooked red lobster with its claws raised">
+    </picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="open">
+      <p class="now" id="openNow">Cypress, TX</p>
+      <h1>Get in the hot spot.</h1>
+      <p class="lede">Seafood boils tossed in your choice of seasoning, crispy fried plates and Cajun sides.</p>
+      <p class="links"><a class="btn" href="#menu">Order online</a><a href="tel:+12812461881">Call to order</a><a href="https://www.google.com/maps/dir/?api=1&destination=7955+Barker+Cypress+Rd+%23600+Cypress+TX+77433" target="_blank" rel="noopener" class="wide">Get directions</a></p>
     </div>
   </div>
-  <div class="hero-art" aria-hidden="true">
-    <svg viewBox="0 0 400 400" class="crawfish" role="img">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#b3180f"/></linearGradient></defs>
-      <g fill="url(#g)" stroke="#2b0d08" stroke-width="3" stroke-linejoin="round">
-        <path d="M200 120c-34 0-50 28-50 62 0 30 14 52 28 70l-12 62c-2 12 8 20 18 20h32c10 0 20-8 18-20l-12-62c14-18 28-40 28-70 0-34-16-62-50-62z"/>
-        <path d="M168 258h64M172 286h56M176 314h48" fill="none"/>
-        <path d="M150 170c-40-6-76-40-72-86 28 6 62 26 76 60z"/>
-        <path d="M250 170c40-6 76-40 72-86-28 6-62 26-76 60z"/>
-        <path d="M78 84c-8-26 8-48 30-50-4 18 2 34 18 44z"/>
-        <path d="M322 84c8-26-8-48-30-50 4 18-2 34-18 44z"/>
-        <path d="M184 336c-6 26-20 40-40 46 4-20 4-34 12-46zM216 336c6 26 20 40 40 46-4-20-4-34-12-46z"/>
-      </g>
-      <path d="M176 122c-10-30-30-52-60-66M224 122c10-30 30-52 60-66" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="184" cy="146" r="7" fill="#140806"/><circle cx="216" cy="146" r="7" fill="#140806"/>
-      <circle cx="186" cy="144" r="2.500" fill="#fff"/><circle cx="218" cy="144" r="2.500" fill="#fff"/>
-    </svg>
-  </div>
-  <a class="scroll" href="#build" aria-label="Scroll to build a boil">↓</a>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-track">
-  <span>Crawfish</span><span>Snow crab</span><span>Head-on shrimp</span><span>Oysters</span><span>Boudin balls</span><span>Hush puppies</span><span>Cajun fries</span><span>Seafood eggrolls</span>
-  <span>Crawfish</span><span>Snow crab</span><span>Head-on shrimp</span><span>Oysters</span><span>Boudin balls</span><span>Hush puppies</span><span>Cajun fries</span><span>Seafood eggrolls</span>
-</div></div>
+<div class="strip" aria-hidden="true">
+  <video class="walker" id="walker" poster="assets/img/walk-poster.webp" muted loop playsinline preload="none"></video>
+  <div class="strip-clip"><div class="strip-track"><span>Snow crab</span><span>Head-on shrimp</span><span>Oysters</span><span>Boudin balls</span><span>Hush puppies</span><span>Cajun fries</span><span>Seafood eggrolls</span><span>Gumbo</span><span>Snow crab</span><span>Head-on shrimp</span><span>Oysters</span><span>Boudin balls</span><span>Hush puppies</span><span>Cajun fries</span><span>Seafood eggrolls</span><span>Gumbo</span></div></div>
+</div>
 
 <section class="section" id="build">
   <div class="wrap">
-    <p class="eyebrow">How it works</p>
     <h2>Build your boil</h2>
-    <p class="sub">Choose a seafood, then pick the seasoning it gets tossed in. Every boil can be mixed with any of the four.</p>
+    <p class="sub">Choose a seafood, then pick the seasoning it gets tossed in. Watch the lobster change with it.</p>
 
     <div class="builder">
+    <div class="choices">
       <div class="step">
-        <h3><b>1</b> Seafood</h3>
+        <h3>Seafood</h3>
         <div class="chips" id="seafood" role="radiogroup" aria-label="Seafood">
           <button class="chip on" role="radio" aria-checked="true" data-name="Headless shrimp, 1 lb" data-price="$12.99" data-item="headless">Headless shrimp</button>
           <button class="chip" role="radio" aria-checked="false" data-name="Head-on shrimp, 1 lb" data-price="$10.99" data-item="head-on">Head-on shrimp</button>
@@ -92,25 +80,32 @@
         </div>
       </div>
       <div class="step">
-        <h3><b>2</b> Seasoning</h3>
+        <h3>Seasoning</h3>
         <div class="chips" id="seasoning" role="radiogroup" aria-label="Seasoning">
-          <button class="chip on" role="radio" aria-checked="true" data-name="Cajun">Cajun</button>
-          <button class="chip" role="radio" aria-checked="false" data-name="Garlic Sriracha">Garlic Sriracha</button>
-          <button class="chip" role="radio" aria-checked="false" data-name="Garlic Butter">Garlic Butter</button>
-          <button class="chip" role="radio" aria-checked="false" data-name="HotSpot Special">HotSpot Special</button>
+          <button class="chip on" role="radio" aria-checked="true" data-name="Cajun" data-skin="cajun">Cajun</button>
+          <button class="chip" role="radio" aria-checked="false" data-name="Garlic Sriracha" data-skin="garlic_sriracha">Garlic Sriracha</button>
+          <button class="chip" role="radio" aria-checked="false" data-name="Garlic Butter" data-skin="garlic_butter">Garlic Butter</button>
+          <button class="chip" role="radio" aria-checked="false" data-name="HotSpot Special" data-skin="hotspot_special">HotSpot Special</button>
         </div>
       </div>
       <div class="step">
-        <h3><b>3</b> Add-ons</h3>
+        <h3>Add-ons</h3>
         <div class="chips" id="addons" aria-label="Add-ons">
           <button class="chip" aria-pressed="false" data-name="Corn on the cob" data-item="corn">Corn <i>$0.75</i></button>
           <button class="chip" aria-pressed="false" data-name="Potatoes (3 per order)" data-item="potatoes">Potatoes <i>$1.50</i></button>
           <button class="chip" aria-pressed="false" data-name="Sausage, 1/2 lb" data-item="sausage">Sausage <i>1/2 lb $3.99</i></button>
         </div>
       </div>
+    </div>
+    <div class="plate">
+      <div class="skins" id="skins" aria-hidden="true">
+        <img class="on" data-skin="cajun" src="assets/img/lobster-cajun.webp" width="1000" height="1000" alt="" loading="lazy">
+        <img data-skin="garlic_sriracha" src="assets/img/lobster-garlic_sriracha.webp" width="1000" height="1000" alt="" loading="lazy">
+        <img data-skin="garlic_butter" src="assets/img/lobster-garlic_butter.webp" width="1000" height="1000" alt="" loading="lazy">
+        <img data-skin="hotspot_special" src="assets/img/lobster-hotspot_special.webp" width="1000" height="1000" alt="" loading="lazy">
+      </div>
       <aside class="ticket" aria-live="polite">
-        <p class="ticket-h">Your order</p>
-        <p class="ticket-main" id="tMain"></p>
+        <h3 id="tMain"></h3>
         <p class="ticket-meta" id="tMeta"></p>
         <p class="ticket-price" id="tPrice"></p>
         <button class="btn" type="button" id="boilAdd">Add to order</button>
@@ -118,26 +113,30 @@
         <p class="fine">Seafood prices change. Market-price seafood is ordered by phone.</p>
       </aside>
     </div>
-
-    <div class="combos">
-      <article class="combo">
-        <p class="eyebrow">Combo 1</p>
-        <p>1 lb snow crab, 1 lb crawfish, 1 lb head-on shrimp, 3 potatoes and 2 corn on the cob.</p>
-        <p class="fine">Any seasoning. Call for price.</p>
-      </article>
-      <article class="combo hot">
-        <p class="eyebrow">Combo 2</p>
-        <p>2 lb snow crab, 2 lb crawfish, 2 lb head-on shrimp, 3 potatoes, 2 corn on the cob and half a pound of sausage.</p>
-        <p class="fine">Any seasoning. Call for price.</p>
-      </article>
     </div>
-    <p class="notice">Crawfish are out of season right now. Call to check when live crawfish are back.</p>
   </div>
 </section>
 
-<section class="section dark" id="menu">
+<section class="spread" aria-label="Combos">
+  <img src="assets/img/boil-spread.webp" width="2400" height="1350" loading="lazy" alt="Illustration of a seafood boil with lobster, snow crab, shrimp, corn, potatoes and sausage on butcher paper">
+
+  <div class="wrap combos">
+    <article class="combo">
+      <h3>Combo 1</h3>
+      <p>1 lb snow crab, 1 lb crawfish, 1 lb head-on shrimp, 3 potatoes and 2 corn on the cob.</p>
+      <p>Any seasoning. Call for price.</p>
+    </article>
+    <article class="combo">
+      <h3>Combo 2</h3>
+      <p>2 lb snow crab, 2 lb crawfish, 2 lb head-on shrimp, 3 potatoes, 2 corn on the cob and half a pound of sausage.</p>
+      <p>Any seasoning. Call for price.</p>
+    </article>
+  </div>
+  <div class="notice"><p class="wrap">Crawfish are out of season right now. Call to check when live crawfish are back.</p></div>
+</section>
+
+<section class="section" id="menu">
   <div class="wrap">
-    <p class="eyebrow">Order from the menu</p>
     <h2>Fresh from the pot and the fryer</h2>
     <p class="sub">Tap Add, pick your options, then finish your delivery order on Favor. Prices are Favor's as of December 22, 2026 and may differ in store. Delivery fees are extra.</p>
     <div class="tabs" role="tablist" aria-label="Menu categories">
@@ -179,10 +178,20 @@
   </div>
 </section>
 
+<section class="callin">
+  <div class="wrap">
+    <div class="txt">
+      <h2>Want lobster or king crab?</h2>
+      <p>Both are market price and depend on availability, so they're ordered by phone. Call to ask about today's.</p>
+      <a class="btn" href="tel:+12812461881">Call (281) 246-1881</a>
+    </div>
+    <img src="assets/img/pot.webp" width="1080" height="1920" loading="lazy" alt="Illustration of a giant lobster climbing out of a steaming boil pot">
+  </div>
+</section>
+
 <section class="section" id="visit">
   <div class="wrap visit">
     <div>
-      <p class="eyebrow">Come hungry</p>
       <h2>Hours &amp; location</h2>
       <address>
         <a href="https://www.google.com/maps/dir/?api=1&destination=7955+Barker+Cypress+Rd+%23600+Cypress+TX+77433" target="_blank" rel="noopener">7955 Barker Cypress Rd #600<br>Cypress, TX 77433</a>
@@ -210,8 +219,9 @@
 </main>
 
 <footer>
-  <p><strong>HotSpot Cajun Seafood House</strong> · 7955 Barker Cypress Rd #600, Cypress, TX 77433 · <a href="tel:+12812461881">(281) 246-1881</a></p>
-  <p class="fine">Design preview by Lonestar Web Studios. Online menu and prices as listed on Favor; other details from the restaurant's current site. Confirm before launch.</p>
+  <p><strong>HotSpot Cajun Seafood House</strong></p>
+  <p>7955 Barker Cypress Rd #600, Cypress, TX 77433. <a href="tel:+12812461881">(281) 246-1881</a></p>
+  <p class="fine">Design preview by Lonestar Web Studios. Food pictures are 3D illustrations, not photos of our plates. Online menu and prices as listed on Favor; other details from the restaurant's current site. Confirm before launch.</p>
 </footer>
 
 <div class="mbar" role="navigation" aria-label="Quick actions">
@@ -254,5 +264,6 @@
 
 <script src="order.js"></script>
 <script src="script.js"></script>
+<script src="flight.js"></script>
 </body>
 </html>

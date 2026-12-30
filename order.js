@@ -124,7 +124,7 @@
   }
   function qty(){return Math.min(20,Math.max(1,parseInt($('pickQty').value,10)||1));}
   function price(){
-    $('pickAdd').textContent='Add to order · '+money(unit({id:current.id,picks:picks()})*qty());
+    $('pickAdd').textContent='Add to order, '+money(unit({id:current.id,picks:picks()})*qty());
   }
   pickDlg.addEventListener('input',price);
   $('pickForm').addEventListener('submit',function(e){
@@ -142,7 +142,7 @@
     var n=count();
     $('cartBar').hidden=!n;
     document.body.classList.toggle('has-cart',!!n);
-    $('cartBar').textContent='View order · '+n+(n===1?' item · ':' items · ')+money(total());
+    $('cartBar').textContent='View order, '+n+(n===1?' item, ':' items, ')+money(total());
     var list=$('cartList');list.textContent='';
     cart.forEach(function(l,i){
       var it=ITEMS[l.id],li=el('li'),info=el('div'),side=el('div','buy');
