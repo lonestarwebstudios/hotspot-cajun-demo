@@ -128,6 +128,21 @@ h2{font-size:clamp(50px,7vw,100px);line-height:.94;word-spacing:.06em;margin-bot
 .callin .btn{background:var(--ink);border-color:var(--ink);color:var(--dark)}
 .callin .btn:hover{background:var(--gold);border-color:var(--gold)}
 
+.reviews{background:var(--gold);color:var(--dark)}
+.reviews .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px 72px;align-items:center}
+.reviews h2{font-size:clamp(46px,5.2vw,76px)}
+.rate{display:flex;align-items:center;gap:16px;line-height:1}
+.rate strong{font:400 76px/1 var(--sign)}
+.stars{font-size:38px;letter-spacing:2px;color:transparent;background:linear-gradient(90deg,var(--red) 84%,#1d0a0638 84%);-webkit-background-clip:text;background-clip:text}
+.count{font-weight:600;margin:10px 0 24px}
+.reviews .btn{background:var(--dark);border-color:var(--dark);color:var(--ink)}
+.reviews .btn:hover{background:var(--red);border-color:var(--red)}
+.quotes{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:34px 44px}
+.quotes blockquote{font-size:22px;line-height:1.4;margin-bottom:12px}
+.quotes li:only-child{grid-column:1/-1}
+.quotes li:only-child blockquote{font:400 clamp(44px,5.6vw,84px)/1 var(--sign);text-wrap:balance;margin-bottom:20px}
+.themes{margin-top:30px;padding-top:22px;border-top:2px solid #1d0a0640;font-size:20px;max-width:56ch}
+
 .visit{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
 address{font-style:normal;font-size:23px;line-height:1.35;margin:6px 0 10px}
 .phone{font:400 50px/1 var(--sign);margin-bottom:22px}
@@ -189,6 +204,7 @@ dialog .btn{display:block;width:100%}
   .tabs{gap:2px 22px}
   .tabs button{font-size:27px}
   .visit{gap:36px}
+  .reviews .wrap,.quotes{grid-template-columns:minmax(0,1fr)}
   .callin .wrap{gap:0}
   .callin img{-webkit-mask:none;mask:none;width:100vw;max-width:none;height:120vw;margin-left:-5vw}
   .callin .txt{padding:64px 0 36px}
