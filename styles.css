@@ -39,7 +39,7 @@ h1,h2,h3,h4{font-family:var(--sign);font-weight:400;line-height:.98;letter-spaci
 
 /* scroll-driven opening */
 .flight{position:relative;background:var(--bg)}
-.fly .flight{height:640vh}
+.fly .flight{height:420vh}
 .stick{position:relative;overflow:hidden;background:var(--bg)}
 .fly .stick{position:sticky;top:0;height:100vh;height:100lvh}
 .poster,.flight canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -178,7 +178,7 @@ dialog .btn{display:block;width:100%}
 @media (max-width:900px){
   .nav nav a:not(.btn){display:none}
   .open{justify-content:flex-start;padding-top:96px}
-  .fly .flight{height:560vh}
+  .fly .flight{height:420vh}
   .open .wide{display:none}
   .builder,.combos,.menu,.visit,.callin .wrap{grid-template-columns:minmax(0,1fr)}
   .plate{position:static;margin-top:30px}
