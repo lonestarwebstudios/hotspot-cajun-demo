@@ -8,6 +8,9 @@
   var stick=sec.querySelector('.stick'),canvas=sec.querySelector('canvas'),open=sec.querySelector('.open'),land=sec.querySelector('.land');
   var c2=canvas.getContext('2d'),net=navigator.connection;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!c2||!('createImageBitmap' in window)||(net&&net.saveData))return;
+  var done=false,saved=null,nav=(performance.getEntriesByType('navigation')[0]||{}).type;
+  try{saved=JSON.parse(sessionStorage.getItem('opening'));}catch(e){}
+  addEventListener('pagehide',function(){try{sessionStorage.setItem('opening',JSON.stringify({done:done,y:scrollY}));}catch(e){}});
   root.classList.add('fly');
 
   function ss(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
@@ -81,8 +84,21 @@
     c2.imageSmoothingQuality='high';c2.clearRect(0,0,W,H);c2.drawImage(b,(W-w)/2,y,w,h);
     shown=best;root.classList.add('on');
   }
+  // Played once, the opening becomes two ordinary screens (still lobster, then the yellow page), so going back up is plain scrolling.
+  function finish(to){
+    if(done||!root.classList.contains('fly'))return;
+    var over=Math.max(0,scrollY-end());
+    done=true;if(auto)cancelAnimationFrame(auto);auto=0;gen++;clearTimeout(rest);
+    root.classList.remove('fly','on');root.classList.add('done');
+    open.removeAttribute('style');land.removeAttribute('style');
+    maps.forEach(function(b){b.close();});maps.clear();hd.forEach(function(b){b.close();});hd.clear();blobs=[];canvas.width=canvas.height=1;
+    scrollTo({top:to===undefined?landTop()+over:to,behavior:'instant'});bar();
+  }
+  function landTop(){return Math.round(land.getBoundingClientRect().top+scrollY);}
+  function bar(){var l=landTop();root.classList.toggle('day',scrollY>l-44);root.classList.toggle('past',scrollY>l+24||(scrollY>30&&scrollY<=l-44));}
   function tick(){
     raf=0;
+    if(done){bar();return;}
     var t=target(),d=t-cur;cur=Math.abs(d)<.0004?t:cur+d*.16;
     var i=Math.round(cur*(N-1)),near=[0,1,-1,2,-2,3,-3,4,-4,6,-6,8,-8];
     near.forEach(function(k){var n=i+k;if(n>=0&&n<N)decode(n);});
@@ -93,7 +109,7 @@
     root.classList.toggle('day',shown>CURTAIN+3);
     root.classList.toggle('past',scrollY>sec.offsetTop+sec.offsetHeight-stick.offsetHeight+24);
     clearTimeout(rest);
-    if(cur!==t)wake();else rest=setTimeout(sharpen,90);
+    if(cur!==t)wake();else if(t===1&&!auto&&shown>=N-3)finish();else rest=setTimeout(sharpen,90);
   }
   function wake(){if(!raf)raf=requestAnimationFrame(tick);}
 
@@ -138,14 +154,27 @@
     if(k==='ArrowUp'||k==='PageUp'||k==='Home'||k==='End'||k==='Escape'||(k===' '&&ev.shiftKey)){stop();return;}
     if((k==='ArrowDown'||k==='PageDown'||k===' ')&&(auto||inside())){ev.preventDefault();if(auto){if(!ev.repeat)fast=1.8;}else play();}
   });
-  doc.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('a[href],button'))stop();},true);
+  doc.addEventListener('click',function(ev){
+    var el=ev.target.closest&&ev.target.closest('a[href],button'),h=el&&el.getAttribute('href');
+    if(!el||done)return;
+    var at=cur;stop();
+    if(h&&h.length>1&&h[0]==='#'&&h!=='#top'&&!ev.metaKey&&!ev.ctrlKey)finish(at>.15?undefined:0);
+  },true);
 
   addEventListener('scroll',wake,{passive:true});
   var lw=innerWidth,lh=innerHeight;
   addEventListener('resize',function(){
+    if(done){wake();return;}
     if(innerWidth===lw&&Math.abs(innerHeight-lh)<120)return; // phone toolbars sliding away
     lw=innerWidth;lh=innerHeight;size();load();wake();
   });
+  if((location.hash.length>1&&location.hash!=='#top')||(saved&&saved.done&&saved.y>60&&(nav==='reload'||nav==='back_forward'))){
+    // Arriving part-way down the page: skip the opening and keep the browser's own scroll position.
+    finish(scrollY);
+    var goal=location.hash.length>1&&nav==='navigate'&&doc.getElementById(location.hash.slice(1));
+    if(goal)addEventListener('load',function(){goal.scrollIntoView({behavior:'instant'});});
+    return;
+  }
   size();wake();
   if(doc.readyState==='complete')load();else addEventListener('load',load);
 })();
